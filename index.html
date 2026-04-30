@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="小龙虾 Agent 群：AI Agent 驱动的公司项目自动化工作台展示。"
+    />
+    <title>小龙虾 Agent 群 | AI 项目自动化工作台</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23202822'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='22' font-weight='800' fill='%23f3c85b'%3EXL%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="项目导航">
+        <div class="brand">
+          <span class="brand-mark">XL</span>
+          <div>
+            <strong>小龙虾 Agent 群</strong>
+            <span>AgentOps Console</span>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="主要视图">
+          <a class="active" href="#overview"><i data-lucide="layout-dashboard"></i><span>总览</span></a>
+          <a href="#workflow"><i data-lucide="route"></i><span>编排</span></a>
+          <a href="#evidence"><i data-lucide="badge-check"></i><span>证明</span></a>
+          <a href="#logs"><i data-lucide="terminal"></i><span>日志</span></a>
+        </nav>
+        <div class="side-note">
+          <span class="status-dot"></span>
+          <span>本演示为可上线静态项目</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI-driven delivery proof</p>
+            <h1>公司项目 Agent 自动化工作台</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="resetDemo" aria-label="重置演示" title="重置演示">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+            <button class="primary-button" id="runDemo">
+              <i data-lucide="play"></i>
+              <span>模拟运行</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="metrics-grid" id="overview" aria-label="项目指标">
+          <article class="metric accent-teal">
+            <span>自动化链路</span>
+            <strong>7</strong>
+            <small>采集、清洗、生成、审核、发布、同步、复盘</small>
+          </article>
+          <article class="metric accent-coral">
+            <span>Agent 角色</span>
+            <strong>5</strong>
+            <small>Planner / Coder / Browser / QA / Reporter</small>
+          </article>
+          <article class="metric accent-violet">
+            <span>人工节省</span>
+            <strong>68%</strong>
+            <small>以周期性运营复盘与项目交付为主</small>
+          </article>
+          <article class="metric accent-amber">
+            <span>交付节奏</span>
+            <strong>Daily</strong>
+            <small>每日任务拆解、执行和结果回写</small>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel workflow-panel" id="workflow" aria-label="Agent 工作流">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">multi-agent workflow</p>
+                <h2>长链任务编排</h2>
+              </div>
+              <span class="run-state" id="runState">待运行</span>
+            </div>
+            <div class="workflow-map" aria-label="工作流节点">
+              <div class="flow-node active" data-step="0">
+                <i data-lucide="clipboard-list"></i>
+                <strong>需求拆解</strong>
+                <span>目标、输入、风险</span>
+              </div>
+              <div class="flow-link"></div>
+              <div class="flow-node" data-step="1">
+                <i data-lucide="bot"></i>
+                <strong>Agent 分工</strong>
+                <span>并行执行与互审</span>
+              </div>
+              <div class="flow-link"></div>
+              <div class="flow-node" data-step="2">
+                <i data-lucide="code-2"></i>
+                <strong>代码生成</strong>
+                <span>脚本、页面、接口</span>
+              </div>
+              <div class="flow-link"></div>
+              <div class="flow-node" data-step="3">
+                <i data-lucide="test-tube-2"></i>
+                <strong>验证回放</strong>
+                <span>浏览器与日志检查</span>
+              </div>
+              <div class="flow-link"></div>
+              <div class="flow-node" data-step="4">
+                <i data-lucide="send"></i>
+                <strong>发布复盘</strong>
+                <span>飞书/表格/报告</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel agents-panel" aria-label="Agent 角色">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">agent roles</p>
+                <h2>执行角色</h2>
+              </div>
+            </div>
+            <div class="agent-list" id="agentList"></div>
+          </section>
+        </section>
+
+        <section class="evidence-grid" id="evidence">
+          <section class="panel proof-panel" aria-label="项目成果">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">project evidence</p>
+                <h2>可提交的成果描述</h2>
+              </div>
+              <button class="ghost-button" id="copyText">
+                <i data-lucide="copy"></i>
+                <span>复制 04</span>
+              </button>
+            </div>
+            <textarea id="submissionText" readonly></textarea>
+          </section>
+
+          <section class="panel impact-panel" aria-label="影响力指标">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">impact</p>
+                <h2>影响力证明</h2>
+              </div>
+            </div>
+            <div class="impact-chart" aria-label="自动化收益图">
+              <div style="--value: 92%"><span>复盘表生成</span><strong>92%</strong></div>
+              <div style="--value: 76%"><span>跨工具同步</span><strong>76%</strong></div>
+              <div style="--value: 68%"><span>人工时间节省</span><strong>68%</strong></div>
+              <div style="--value: 54%"><span>异常定位提速</span><strong>54%</strong></div>
+            </div>
+            <dl class="fact-list">
+              <div><dt>适用场景</dt><dd>电商营销、内部运营、项目交付</dd></div>
+              <div><dt>部署方式</dt><dd>静态站点 + Agent 脚本仓库</dd></div>
+              <div><dt>证明材料</dt><dd>运行日志、GitHub 链接、线上演示</dd></div>
+            </dl>
+          </section>
+        </section>
+
+        <section class="panel logs-panel" id="logs" aria-label="运行日志">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">runtime trace</p>
+              <h2>Agent 运行轨迹</h2>
+            </div>
+            <span class="timestamp" id="timestamp"></span>
+          </div>
+          <div class="terminal" id="terminal" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
